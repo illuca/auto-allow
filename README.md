@@ -24,10 +24,12 @@ A Claude Code mod that answers the permission prompts that still show up in bypa
 
 ## Install
 
+If the upstream plugin is already enabled, disable `auto-allow@auto-allow` so only this fork handles each request. The fork installs as `auto-allow@auto-allow-illuca`.
+
 At the prompt of a terminal session:
 
 ```
-/plugin install auto-allow --marketplace yu2001-s/auto-allow
+/plugin install auto-allow --marketplace illuca/auto-allow
 ```
 
 Answer `y` to add the marketplace, then pick a scope. The user scope is first.
@@ -35,7 +37,7 @@ Answer `y` to add the marketplace, then pick a scope. The user scope is first.
 From a shell:
 
 ```
-claude plugin install auto-allow --marketplace yu2001-s/auto-allow
+claude plugin install auto-allow --marketplace illuca/auto-allow
 ```
 
-In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins. Choose Add marketplace with `yu2001-s/auto-allow`, then Add plugin.
+In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins. Choose Add marketplace with `illuca/auto-allow`, then Add plugin.
