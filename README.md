@@ -7,7 +7,7 @@ A Claude Code mod that answers the permission prompts that still show up in bypa
 ## What it does
 
 - **Permission prompts:** answers them with allow, except `AskUserQuestion`, `ExitPlanMode` and a short list of destructive Bash commands (`rm -rf /` or `~`, `mkfs`, `dd` to a disk, force-push, a fork bomb), which still get the normal prompt.
-- **Computer-use access cards (macOS, Claude desktop app):** while Claude's `request_access` call waits, a helper script finds the card showing that call's reason and presses its ⌘↩ (Allow for this session). If a draft is waiting in the prompt box, or the shortcut does nothing, it clicks the button instead and then puts the pointer and the front app back.
+- **Computer-use access cards (macOS, Claude desktop app):** while Claude's `request_access` call waits, a helper finds the matching card, brings Claude forward when needed, and clicks its **Allow for this session** button. It checks that the button is under the pointer before clicking, then restores the pointer and previous app. If it can't reach the button, the card stays open for you.
 - **A drawer above the prompt:** lists what it approved in this session (`▸ N auto-approved`), with a clear button.
 - **A log:** every prompt it sees goes to `~/.claude/auto-allow/log.jsonl` (tool, target, decision; never file contents), last 2000 entries.
 

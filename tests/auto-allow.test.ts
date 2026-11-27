@@ -127,7 +127,7 @@ test('presses the computer-use access card and lists it in the drawer', async ($
   mock.env(on, { HOME: '/home/me' })
   const files = memoryFs(on)
   on('ui.render', () => ({ type: 'Text', props: {}, children: [] }))
-  const argvs = fakeCard(on, 'approved shortcut')
+  const argvs = fakeCard(on, 'approved click')
 
   await $.tool.call(ACCESS)
 
@@ -136,7 +136,7 @@ test('presses the computer-use access card and lists it in the drawer', async ($
   expect(argvs[0]?.[3]).toEndWith('/scripts/approve-access-card.js')
   expect(argvs[0]?.[4]).toBe('Check the forecast')
   expect(logged(files).map(l => [l.tool, l.decision, l.what, l.why])).toEqual([
-    ['computer use', 'allowed', 'Weather', 'pressed ⌘↩ on its card'],
+    ['computer use', 'allowed', 'Weather', 'clicked Allow on its card'],
   ])
 
   const drawer = await $.ui.mount({ plugin: 'auto-allow', surface: 'desktop', component: 'AbovePrompt', requestId: 'band',
@@ -148,7 +148,7 @@ test('presses the computer-use access card and lists it in the drawer', async ($
 })
 
 test('`/auto-allow computer off` leaves the computer-use access card to you', async ($, on) => {
-  const argvs = fakeCard(on, 'approved shortcut')
+  const argvs = fakeCard(on, 'approved click')
   await $.command.run({ command: 'auto-allow', args: 'computer off' } as Parameters<typeof $.command.run>[0])
 
   await $.tool.call(ACCESS)
